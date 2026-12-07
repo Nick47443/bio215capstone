@@ -7,13 +7,13 @@ capstone_asset <- function(...) {
 subtype_resources <- function(model) {
   if (is.null(.capstone_cache$subtype)) {
     backend <- new.env(parent = baseenv())
-    sys.source(capstone_asset("handoff_A", "predict_model_A.R"), envir = backend)
+    sys.source(capstone_asset("handoffA", "predict_model_A.R"), envir = backend)
     .capstone_cache$subtype <- backend
   }
   backend <- .capstone_cache$subtype
   if (is.null(backend[[model]])) {
     backend[[model]] <- backend$load_model_A(
-      capstone_asset("handoff_A", paste0(model, "_model_bundle.rds"))
+      capstone_asset("handoffA", paste0(model, "_model_bundle.rds"))
     )
   }
   backend
@@ -21,7 +21,7 @@ subtype_resources <- function(model) {
 
 survival_resources <- function() {
   if (is.null(.capstone_cache$survival)) {
-    directory <- capstone_asset("deployment_B")
+    directory <- capstone_asset("deploymentB")
     backend <- new.env(parent = baseenv())
     for (script in c("prediction_interface_B.R", "input_validation_B.R")) {
       sys.source(file.path(directory, script), envir = backend)
