@@ -1,0 +1,7 @@
+"patient_id","age_at_diagnosis","lymph_nodes_examined_positive","nottingham_prognostic_index","tumor_size","type_of_breast_surgery","cancer_type","cancer_type_detailed","cellularity","chemotherapy","cohort","er_status_measured_by_ihc","er_status","neoplasm_histologic_grade","her2_status_measured_by_snp6","her2_status","tumor_other_histologic_subtype","hormone_therapy","inferred_menopausal_state","primary_tumor_laterality","oncotree_code","pr_status","radio_therapy","tumor_stage"
+"SYNTH_01",43,0,2.7,16,"BREAST CONSERVING","Breast Cancer","Breast","High","0","1","Negative","Negative","1","GAIN","Negative","Ductal/NST","0","Post","Left","BREAST","Negative","0","0"
+"SYNTH_02",54,3,3.5,22,"MASTECTOMY",,"Breast Invasive Ductal Carcinoma","Low","1","2","Positve","Positive","2","LOSS","Positive","Lobular","1","Pre","Right","IDC","Positive","1","1"
+"SYNTH_03",61,1,4.1,36,,"Breast Cancer","Breast Invasive Lobular Carcinoma","Moderate",,"3",,,"3","NEUTRAL",,"Medullary",,,,"ILC",,,"2"
+"SYNTH_04",67,5,5,29,"BREAST CONSERVING",,"Breast Invasive Mixed Mucinous Carcinoma",,"0","4","Negative","Negative",,"UNDEF","Negative","Metaplastic","0","Post","Left","IMMC","Negative","0","3"
+"SYNTH_05",72,2,5.5,47,"MASTECTOMY","Breast Cancer","Breast Mixed Ductal and Lobular Carcinoma","High","1","5","Positve","Positive","1",,"Positive","Mixed","1","Pre","Right","MBC","Positive","1","4"
+"SYNTH_06",,,,,,,"Metaplastic Breast Cancer","Low",,,,,"2","GAIN",,"Mucinous",,,,"MDLC",,,
