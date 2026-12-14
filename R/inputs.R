@@ -1,12 +1,12 @@
 capstone_example <- function(model = c("A3", "A1", "A2", "B1", "B2", "B3")) {
-  model <- match.arg(model)
+  model <- check_choice(match.arg(model), "model")
   path <- capstone_asset("examples", paste0(model, ".csv"))
   utils::read.csv(path, check.names = FALSE, na.strings = c("", "NA"),
                   colClasses = "character", row.names = NULL)
 }
 
 capstone_input_schema <- function(model = c("A3", "A1", "A2", "B1", "B2", "B3")) {
-  model <- match.arg(model)
+  model <- check_choice(match.arg(model), "model")
   is_subtype <- startsWith(model, "A")
   if (is_subtype) {
     backend <- subtype_resources(model)

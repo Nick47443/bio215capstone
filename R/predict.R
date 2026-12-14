@@ -34,46 +34,43 @@ survival_resources <- function() {
 
 predict_subtype <- function(new_data, model = c("A3", "A1", "A2"),
                             type = c("class", "details")) {
-  model <- match.arg(model)
-  type <- match.arg(type)
-  if (!is.data.frame(new_data) || !nrow(new_data)) {
-    stop("Supply a data frame with at least one row.", call. = FALSE)
-  }
-  if (anyDuplicated(names(new_data))) {
-    stop("Duplicate column names are not allowed.", call. = FALSE)
-  }
+  model <- check_choice(match.arg(model), "model")
+  type <- check_choice(match.arg(type), "type")
+  backend <- subtype_resources(model)
+  bundle <- backend[[model]]
+  required <- backend$model_A_required_columns(bundle)
+  new_data <- check_frame(new_data, model, required)
   if (!"patient_id" %in% names(new_data)) {
     new_data$patient_id <- paste0("row_", seq_len(nrow(new_data)))
   }
   ids <- trimws(as.character(new_data$patient_id))
   if (anyNA(ids) || any(ids == "") || anyDuplicated(ids)) {
-    stop("patient_id must be non-empty and unique, or omit it to generate IDs.",
-         call. = FALSE)
+    input_error(model, "Use unique, non-blank patient_id values after trimming, or omit the column.")
   }
   new_data$patient_id <- ids
 
-  backend <- subtype_resources(model)
-  bundle <- backend[[model]]
-  required <- backend$model_A_required_columns(bundle)
-  absent <- setdiff(required, names(new_data))
-  if (length(absent)) {
-    stop("Missing required columns: ", paste(absent, collapse = ", "), call. = FALSE)
-  }
-  if (any(vapply(new_data[required], function(x) all(is.na(x)), logical(1)))) {
-    stop("At least one required column is entirely missing.", call. = FALSE)
+  empty <- required[vapply(new_data[required], function(x) all(is.na(x)), logical(1))]
+  if (length(empty)) {
+    column_error(model, "Required columns entirely missing", empty,
+                 "Supply at least one observation per required column in the batch.")
   }
 
-  result <- backend$predict_model_A(new_data, bundle)
+  result <- subtype_result(backend, new_data, bundle, model)
   result$model <- model
   if (type == "class") result$predicted_subtype else result
 }
 
 predict_survival <- function(new_data, model = c("B1", "B2", "B3"),
                              type = c("median", "risk", "survival", "log_time", "details")) {
-  model <- match.arg(model)
-  type <- match.arg(type)
+  model <- check_choice(match.arg(model), "model")
+  type <- check_choice(match.arg(type), "type")
   backend <- survival_resources()
-  result <- backend$predict_validated_patients_B(new_data, backend$resources, model)
+  required <- backend$required_input_columns_B(backend$resources, model)
+  new_data <- check_frame(new_data, model, required)
+  result <- tryCatch(
+    backend$predict_validated_patients_B(new_data, backend$resources, model),
+    error = function(e) survival_input_error(e, model)
+  )
   switch(type,
     median = result$predicted_median_time,
     risk = result$predicted_risk_60,
