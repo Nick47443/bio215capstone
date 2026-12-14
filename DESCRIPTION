@@ -1,21 +1,23 @@
 Package: bio215capstone
 Type: Package
 Title: METABRIC Subtype and Survival Prediction for BIO215
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("BIO215 Capstone Team", role = "aut"),
     person("Nick47443", email = "356885246+Nick47443@users.noreply.github.com",
         role = "cre"))
 URL: https://github.com/Nick47443/bio215capstone
 BugReports: https://github.com/Nick47443/bio215capstone/issues
-Description: Applies the frozen BIO215 Capstone models for molecular subtype
-    classification and overall survival prediction to METABRIC-format data.
-    Includes the handover prediction routines, saved preprocessing parameters,
-    input schemas, and synthetic examples for all six model variants.
+Description: Predicts recorded molecular subtype with multinomial 'glmnet'
+    classifiers and median overall survival in months with 'XGBoost'
+    accelerated failure time models for METABRIC-format data. Includes the
+    six fitted models, their preprocessing rules, input dictionaries and
+    synthetic examples for offline reproduction of the BIO215 Shiny predictions.
 License: file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.3.0)
 Imports:
     glmnet (>= 5.2),
+    stats,
     utils,
     xgboost (>= 3.2.1.1)
